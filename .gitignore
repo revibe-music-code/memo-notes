@@ -1,0 +1,22 @@
+# Segredos e assinatura — NUNCA publicar
+keystore.properties
+*.jks
+*.keystore
+local.properties
+
+# Build e artefatos locais
+dist/
+build-log*.txt
+final-log.txt
+test-log.txt
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+
+# IDE / sistema
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
