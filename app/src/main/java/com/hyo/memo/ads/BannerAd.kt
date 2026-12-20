@@ -32,7 +32,8 @@ import com.hyo.memo.config.AppConfig
  */
 @Composable
 fun BannerAd(slot: String, modifier: Modifier = Modifier) {
-    val unitId = AppConfig.bannerAdUnitId
+    // Cada página usa a sua chave: Notas/Diário = banner 1; Lembretes/Ajustes = banner 2.
+    val unitId = AppConfig.bannerAdUnitIdFor(slot)
     if (unitId.isBlank()) return
 
     val initialized by AdsManager.initialized.collectAsState()

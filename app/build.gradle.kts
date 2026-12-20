@@ -15,6 +15,8 @@ val signingStorePath: String? = keystoreProps.getProperty("storeFile")?.let { p 
 
 val admobAppIdProp = providers.gradleProperty("ADMOB_APP_ID").orNull?.takeIf { it.isNotBlank() }
 val admobBannerProp = providers.gradleProperty("ADMOB_BANNER_ID").orNull?.takeIf { it.isNotBlank() }
+val admobBanner1Prop = providers.gradleProperty("ADMOB_BANNER_ID_1").orNull?.takeIf { it.isNotBlank() } ?: admobBannerProp
+val admobBanner2Prop = providers.gradleProperty("ADMOB_BANNER_ID_2").orNull?.takeIf { it.isNotBlank() } ?: admobBannerProp
 val admobRewardedProp = providers.gradleProperty("ADMOB_REWARDED_ID").orNull?.takeIf { it.isNotBlank() }
 val githubOwnerProp = providers.gradleProperty("GITHUB_OWNER").orNull?.trim().orEmpty()
 val githubRepoProp = providers.gradleProperty("GITHUB_REPO").orNull?.trim().orEmpty()
@@ -61,13 +63,15 @@ android {
             // Nunca usar IDs de produção em desenvolvimento/teste.
             manifestPlaceholders["ADMOB_APP_ID"] = TEST_ADMOB_APP_ID
             buildConfigField("String", "ADMOB_APP_ID", "\"$TEST_ADMOB_APP_ID\"")
-            buildConfigField("String", "ADMOB_BANNER_ID", "\"$TEST_ADMOB_BANNER_ID\"")
+            buildConfigField("String", "ADMOB_BANNER_ID_1", "\"$TEST_ADMOB_BANNER_ID\"")
+            buildConfigField("String", "ADMOB_BANNER_ID_2", "\"$TEST_ADMOB_BANNER_ID\"")
             buildConfigField("String", "ADMOB_REWARDED_ID", "\"$TEST_ADMOB_REWARDED_ID\"")
         }
         release {
             manifestPlaceholders["ADMOB_APP_ID"] = admobAppIdProp ?: TEST_ADMOB_APP_ID
             buildConfigField("String", "ADMOB_APP_ID", "\"${admobAppIdProp ?: TEST_ADMOB_APP_ID}\"")
-            buildConfigField("String", "ADMOB_BANNER_ID", "\"${admobBannerProp ?: TEST_ADMOB_BANNER_ID}\"")
+            buildConfigField("String", "ADMOB_BANNER_ID_1", "\"${admobBanner1Prop ?: TEST_ADMOB_BANNER_ID}\"")
+            buildConfigField("String", "ADMOB_BANNER_ID_2", "\"${admobBanner2Prop ?: TEST_ADMOB_BANNER_ID}\"")
             buildConfigField("String", "ADMOB_REWARDED_ID", "\"${admobRewardedProp ?: TEST_ADMOB_REWARDED_ID}\"")
             if (hasSigning) signingConfig = signingConfigs.getByName("release")
             // Shrink/minify desligado: não há proguard-rules no projeto original (Room/SQLCipher usam reflexão).

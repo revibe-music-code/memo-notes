@@ -50,8 +50,9 @@ a exportação é liberada sem anúncio para nunca bloquear o backup do usuário
 **Importar/restaurar é sempre gratuito e nunca exige anúncio.**
 
 **IDs do AdMob:** o debug usa sempre os IDs de teste do Google. Para monetizar o release,
-crie no AdMob o app e as unidades (banner/rewarded) e preencha em `gradle.properties`:
-`ADMOB_APP_ID`, `ADMOB_BANNER_ID`, `ADMOB_REWARDED_ID`, depois recomplile o release.
+crie no AdMob o app e as unidades e preencha em `gradle.properties`:
+`ADMOB_APP_ID`, `ADMOB_BANNER_ID_1` (páginas Notas + Diário), `ADMOB_BANNER_ID_2`
+(páginas Lembretes + Ajustes) e `ADMOB_REWARDED_ID`, depois recomplile o release.
 Enquanto estiverem vazios, o release usa os IDs de teste (roda, mas não gera receita).
 
 **Atualização automática:** Ajustes → "Verificar atualizações" (e verificação silenciosa
